@@ -8,7 +8,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.9", "3.12", "3.13"]
+        python: ["3.12", "3.13"]
+        include:
+          # Python 3.9 is EOL and is not distributed for Ubuntu 26.04.
+          - os: ubuntu-24.04
+            python: "3.9"
+          - os: windows-latest
+            python: "3.9"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:

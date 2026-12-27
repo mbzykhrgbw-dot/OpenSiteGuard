@@ -23,3 +23,5 @@ The desktop controller, redaction, export and entry point were tested. A display
 ## Public repository preparation (2026-12-27)
 
 The supplied 1.2.0 source archive was rechecked on Linux with CPython 3.12.16: 155 unit tests and all 12 synthetic benchmark cases passed. The archive contained 68 UTF-8 files; no archive integrity errors were detected. Credential-pattern matches were reviewed as synthetic fixtures or detector definitions. This is a release-content review, not a proof of absence of all secrets or vulnerabilities. The packaging configuration explicitly includes the schema namespace; the README explains building a wheel offline from the source distribution. No scanner behavior was changed. GitHub-hosted CI results are tracked separately in the repository's Actions tab.
+
+Hosted CI uses current Linux, Windows and macOS runners for Python 3.12 and 3.13, plus Ubuntu 24.04 and Windows for the legacy Python 3.9 check. Python 3.9 is end-of-life; prefer a supported Python version. The first hosted run encountered an unavailable Python 3.9 runtime on Ubuntu 26.04 before the tests ran. The updated matrix avoids that unsupported runner/runtime combination.
