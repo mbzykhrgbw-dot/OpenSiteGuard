@@ -1,0 +1,14 @@
+[
+  {"id":"map-file","name":"bundle.js.map","text":"{}","expected":["sensitive-file-or-source-map"]},
+  {"id":"map-link","name":"bundle.js","text":"//# sourceMappingURL=demo.map","expected":["source-map-reference"]},
+  {"id":"map-absent","name":"bundle.js","text":"const sourceMappingURLHint = false","expected":[]},
+  {"id":"env","name":".env.staging","text":"MODE=demo","expected":["sensitive-file-or-source-map"]},
+  {"id":"env-absent","name":"env.txt","text":"MODE=demo","expected":[]},
+  {"id":"generic","name":"a.json","text":"{\"password\": \"synthetic-only-123\"}","expected":["possible-credential"]},
+  {"id":"placeholder","name":"a.js","text":"api_key = 'replace-this-value'","expected":[]},
+  {"id":"public","name":"a.js","text":"const key = 'pk_test_DEMOONLY001122334455'","expected":[]},
+  {"id":"payment","name":"a.js","text":"const key = 'sk_test_DEMOONLY001122334455'","expected":["stripe-secret"]},
+  {"id":"key-header","name":"a.pem","text":"-----BEGIN PRIVATE KEY-----","expected":["possible-private-key"]},
+  {"id":"public-header","name":"a.pem","text":"-----BEGIN PUBLIC KEY-----","expected":[]},
+  {"id":"combined","name":"data.map","text":"//# sourceMappingURL=demo.map\npassword = 'fictional-demo-123'","expected":["sensitive-file-or-source-map","source-map-reference","possible-credential"]}
+]

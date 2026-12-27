@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensiteguard"
+dynamic = ["version"]
+description = "Passive security checks for authorized web projects"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+opensiteguard = "opensiteguard.cli:main"
+opensiteguard-ci = "ci_scan:main"
+
+[project.gui-scripts]
+opensiteguard-desktop = "desktop:main"
+
+[tool.setuptools]
+packages = ["opensiteguard", "opensiteguard.schemas"]
+py-modules = ["osg_config", "credential_checks", "dependency_checks", "http_checks", "html_report", "desktop", "ci_scan"]
+
+[tool.setuptools.package-data]
+opensiteguard = ["py.typed", "schemas/*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "opensiteguard.config.VERSION"}

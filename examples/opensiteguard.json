@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "redact_paths": true,
+  "max_files": 10000,
+  "max_bytes": 100000000,
+  "max_seconds": 120,
+  "max_requests": 10,
+  "max_packages": 100
+}
